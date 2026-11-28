@@ -1,0 +1,198 @@
+
+
+\# Solaris AI ☀️
+
+\### Experimental Solar Flare Forecasting and Satellite Risk Analysis
+
+
+
+Solaris AI is an experimental machine learning project that analyzes GOES-18 solar X-ray data to estimate the probability of an M-class or X-class solar flare occurring within the next 30 minutes.
+
+
+
+The project also includes a preliminary satellite risk scoring module.
+
+
+
+\## Features
+
+
+
+\- GOES-18 XRS-B solar X-ray data processing
+
+\- Solar flare event labeling using a flare catalogue
+
+\- Time-series feature engineering
+
+\- Logistic Regression model training
+
+\- Chronological train, validation, and test split
+
+\- Live NOAA GOES-18 data retrieval
+
+\- Live flare probability prediction
+
+\- Stale-data protection
+
+\- Prediction history saved as CSV
+
+\- Preliminary satellite risk score
+
+
+
+\## Technologies Used
+
+
+
+\- Python
+
+\- Pandas
+
+\- NumPy
+
+\- Scikit-learn
+
+\- Joblib
+
+\- NOAA GOES X-ray data
+
+
+
+\## Model Input Features
+
+
+
+The model uses the following six features:
+
+
+
+1\. `log\_flux`
+
+2\. `mean\_60m`
+
+3\. `max\_60m`
+
+4\. `std\_60m`
+
+5\. `mean\_10m`
+
+6\. `trend\_10m`
+
+
+
+\## Model Evaluation
+
+
+
+The model was trained using GOES-18 data from October and November 2025.
+
+
+
+| Metric | Test Result |
+
+|---|---:|
+
+| ROC-AUC | 0.8609 |
+
+| PR-AUC | 0.039 |
+
+| Precision | 0.0455 |
+
+| Recall | 0.875 |
+
+| F1-score | 0.0865 |
+
+
+
+The model achieved high recall but produced many false alerts. The low precision and PR-AUC indicate that the model requires further improvement.
+
+
+
+\## Run the Project
+
+
+
+\### 1. Activate the virtual environment
+
+
+
+```powershell
+
+.\\.venv\\Scripts\\Activate.ps1
+
+```
+
+
+
+\### 2. Update live GOES-18 data
+
+
+
+```powershell
+
+python update\_goes\_live\_data.py
+
+```
+
+
+
+\### 3. Run live prediction
+
+
+
+```powershell
+
+python live\_predict.py
+
+```
+
+
+
+The prediction is saved to:
+
+
+
+`results/live\_predictions\_goes18.csv`
+
+
+
+\## Important Limitations
+
+
+
+\- This is an experimental research prototype.
+
+\- The model was trained on October-November 2025 data.
+
+\- The model has not been validated for operational forecasting.
+
+\- Predictions may contain false alarms.
+
+\- The satellite risk score is preliminary and should not be treated as a real operational risk assessment.
+
+
+
+\## Future Improvements
+
+
+
+\- Train with a larger multi-year GOES dataset
+
+\- Improve precision and reduce false alarms
+
+\- Evaluate performance on independent solar activity periods
+
+\- Add a visualization dashboard
+
+\- Improve satellite vulnerability and risk modeling
+
+
+
+\## Disclaimer
+
+
+
+Solaris AI is developed for educational and research purposes only. It is not an official solar flare warning system and must not be used for operational space-weather decisions.
+
+
+

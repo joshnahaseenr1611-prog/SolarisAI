@@ -1,0 +1,24 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+
+# Local data and generated outputs
+data/raw/
+data/processed/
+Data/raw/
+Data/processed/
+results/
+
+# Keep trained model files out of Git for now
+models/*.joblib
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
