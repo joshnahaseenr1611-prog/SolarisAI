@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Live Monitor | SOLARIS AI</title>
+
+  <link rel="stylesheet" href="/style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="/script.js" defer></script>
+</head>
+
+<body class="app-page">
+
+  <div class="starfield" aria-hidden="true"></div>
+
+  <header class="top-nav">
+    <a class="brand" href="/index.html">
+      <span class="brand-mark"></span>
+      <span>
+        <strong>SOLARIS <b>AI</b></strong>
+        <small>SPACE WEATHER INTELLIGENCE</small>
+      </span>
+    </a>
+
+    <nav>
+      <a href="/dashboard.html">Dashboard</a>
+      <a class="active" href="/live-monitor.html">Live Monitor</a>
+      <a href="/prediction-history.html">Prediction History</a>
+      <a href="/about.html">About Solaris</a>
+    </nav>
+
+    <div class="nav-status">
+      <i></i> LIVE
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">REAL-TIME OBSERVATION / GOES-18</p>
+        <h1>Live <em>Solar Monitor</em></h1>
+        <p>
+          Current GOES-18 XRS-B measurements and experimental model output.
+        </p>
+      </div>
+
+      <button class="refresh-button" type="button" data-refresh>
+        ↻ <span>Refresh Prediction</span>
+      </button>
+    </section>
+
+    <p class="refresh-message" data-refresh-message></p>
+
+    <!-- Current India time clock -->
+    <section class="panel current-time-panel">
+      <div>
+        <p class="eyebrow">LOCAL SYSTEM CLOCK</p>
+        <h2 data-current-clock>--:--:-- IST</h2>
+        <p>Current India Standard Time (IST)</p>
+      </div>
+    </section>
+
+    <!-- Live solar metrics -->
+    <section class="metrics-grid monitor-grid">
+
+      <article class="metric-card">
+        <p>CURRENT X-RAY FLUX</p>
+        <h2 data-flux>--</h2>
+        <span>GOES XRS-B • 0.1–0.8 nm</span>
+      </article>
+
+      <article class="metric-card">
+        <p>OBSERVATION TIME</p>
+        <h2 class="text-value" data-observation>--</h2>
+        <span data-time>Waiting for data...</span>
+      </article>
+
+      <article class="metric-card">
+        <p>FLARE PROBABILITY</p>
+        <h2 data-probability>--</h2>
+        <span data-threshold>Model threshold: --</span>
+      </article>
+
+      <article class="metric-card">
+        <p>MODEL STATUS</p>
+        <h2 data-status>--</h2>
+        <span data-freshness>Freshness: --</span>
+      </article>
+
+    </section>
+
+    <!-- X-ray flux chart -->
+    <section class="panel chart-panel">
+
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">XRS-B TELEMETRY</p>
+          <h2>Solar X-ray Flux Timeline</h2>
+        </div>
+
+        <span class="panel-tag">LATEST 30 RECORDS</span>
+      </div>
+
+      <div class="chart-container">
+        <canvas data-flux-chart></canvas>
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
