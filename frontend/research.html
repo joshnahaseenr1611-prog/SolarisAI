@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research &amp; Satellite Advisory | SOLARIS AI</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="/research.js" defer></script>
+  <script src="/flare-dashboard.js" defer></script>
+</head>
+<body class="app-page">
+  <div class="starfield" aria-hidden="true"></div>
+  <header class="top-nav">
+    <a class="brand" href="/index.html" aria-label="Solaris AI home">
+      <span class="brand-mark"></span>
+      <span><strong>SOLARIS <b>AI</b></strong><small>SPACE WEATHER INTELLIGENCE</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/live-monitor.html">Live Monitor</a>
+      <a href="/prediction-history.html">Prediction History</a>
+      <a href="/about.html">About Solaris</a>
+      <a class="active" href="/research.html">Research &amp; Advisory</a>
+    </nav>
+    <div class="nav-status"><i></i> RESEARCH</div>
+  </header>
+
+  <main class="app-main research-main">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">EXPERIMENTAL EVALUATION / SPACE-WEATHER CONTEXT</p>
+        <h1>Research &amp; <em>Satellite Advisory</em></h1>
+        <p>Research outputs and precautionary context, separate from the live flare-prediction page.</p>
+      </div>
+    </section>
+
+    <div class="notice research-warning" role="note">
+      <span aria-hidden="true">!</span>
+      <p><strong>Research only — not operationally validated.</strong> This page displays experimental model evaluation and message classifications. It does not issue operational warnings, guarantee satellite protection, or control satellites. NOAA message validity must be confirmed through official sources.</p>
+    </div>
+    <p class="research-load-state" data-research-state aria-live="polite">Loading research datasets...</p>
+    <p class="research-load-error" data-research-error role="alert" hidden></p>
+
+    <section class="research-section" aria-labelledby="research-overview-title">
+      <div class="research-section-heading">
+        <div><p class="eyebrow">01 / PROJECT CONTEXT</p><h2 id="research-overview-title">Research Overview</h2></div>
+        <span class="panel-tag" data-experiment-status>CHECKING FILES</span>
+      </div>
+      <div class="research-overview-grid">
+        <article class="panel research-overview-card">
+          <p class="eyebrow">PROJECT SUMMARY</p>
+          <h3>GOES-18 flare forecasting research</h3>
+          <p>Solaris AI estimates M/X-class flare probability from GOES-18 XRS-B soft X-ray observations. The live dashboard uses a Logistic Regression model for a 30-minute estimate; recovery-aware comparisons shown here are separate research experiments evaluated on held-out data.</p>
+        </article>
+        <article class="panel research-overview-card">
+          <p class="eyebrow">LIVE MODEL &amp; SOURCE</p>
+          <h3>GOES-18 Logistic Regression</h3>
+          <p>GOES-18 XRS-B, 0.1–0.8 nm. Live prediction horizon: 30 minutes. Research comparison rows identify their own model and evaluation horizon.</p>
+        </article>
+      </div>
+      <div class="research-file-status" data-file-status role="list" aria-live="polite"></div>
+    </section>
+
+    <section class="research-section flare-dashboard" data-flare-dashboard aria-labelledby="phase-recovery-title">
+      <div class="research-section-heading">
+        <div><p class="eyebrow">LIVE OBSERVATION / EXPERIMENTAL ESTIMATES</p><h2 id="phase-recovery-title">Current Flare Phase &amp; Recovery</h2></div>
+        <span class="panel-tag">HEURISTIC — NOT OPERATIONAL</span>
+      </div>
+      <div class="notice research-warning">
+        <span aria-hidden="true">!</span>
+        <p><strong>Research-only phase estimates.</strong> Flux-derived phase labels are heuristic unless independently validated. Recovery time is measured against the displayed GOES-18 XRS-B background criterion. The model does not guarantee flare prediction, and this dashboard does not control or protect satellites. Use official space-weather sources and mission-specific procedures for operational decisions.</p>
+      </div>
+      <p class="research-section-state" data-flare-state aria-live="polite">Loading GOES-18 phase and recovery data...</p>
+      <div data-flare-content hidden>
+        <div class="metrics-grid phase-metrics">
+          <article class="metric-card"><p>ESTIMATED FLARE STAGE</p><h2 class="phase-value" data-phase-stage>--</h2><span data-phase-reason>--</span></article>
+          <article class="metric-card"><p>LIVE MODEL PROBABILITY</p><h2 data-phase-model-probability>--</h2><span data-phase-model-status>--</span></article>
+          <article class="metric-card"><p>GOES DATA FRESHNESS</p><h2 class="phase-value" data-phase-freshness>--</h2><span data-phase-observation-time>--</span></article>
+          <article class="metric-card"><p>PRECAUTIONARY ADVISORY</p><h2 class="phase-value" data-phase-advisory>--</h2><span data-phase-advisory-reason>--</span></article>
+        </div>
+
+        <div class="recovery-summary-grid">
+          <article class="panel recovery-summary-card"><p class="eyebrow">RECOVERY STATUS</p><h3 data-recovery-status>--</h3><span data-recovery-start>--</span></article>
+          <article class="panel recovery-summary-card"><p class="eyebrow" data-recovery-duration-label>RECOVERY DURATION SO FAR</p><h3 data-recovery-duration>--</h3><span>Observed elapsed time since the estimated recovery start; not total recovery time.</span></article>
+          <article class="panel recovery-summary-card"><p class="eyebrow">LATEST EVENT PEAK</p><h3 data-event-peak-flux>--</h3><span data-event-peak-time>--</span></article>
+          <article class="panel recovery-summary-card"><p class="eyebrow">RETURN-TO-BACKGROUND ESTIMATE</p><h3 class="recovery-estimate" data-recovery-projection>--</h3><span data-recovery-projection-reason>--</span></article>
+        </div>
+
+        <div class="flare-chart-grid">
+          <section class="panel chart-panel">
+            <div class="panel-heading"><div><p class="eyebrow">GOES-18 XRS-B • UTC</p><h3>Flux, Background &amp; Recovery Threshold</h3></div></div>
+            <div class="chart-container flare-chart-container"><canvas data-flare-flux-chart aria-label="GOES-18 XRS-B flux with estimated background and recovery threshold"></canvas></div>
+            <p class="research-chart-fallback" data-flare-chart-state hidden></p>
+          </section>
+          <section class="panel chart-panel">
+            <div class="panel-heading"><div><p class="eyebrow">HEURISTIC PHASE LABELS • UTC</p><h3>Observed Phase Timeline</h3></div></div>
+            <div class="chart-container flare-chart-container"><canvas data-stage-timeline-chart aria-label="Experimental flare phase estimates over time"></canvas></div>
+            <p class="research-chart-fallback" data-stage-chart-state hidden></p>
+          </section>
+        </div>
+
+        <details class="panel recovery-criteria" open>
+          <summary>Recovery criterion and limitations</summary>
+          <p data-recovery-criteria>--</p>
+          <p data-recovery-limitation>Recovery duration so far is not total recovery time. Incomplete events are right-censored; return time is shown only when the observed decay supports a conservative experimental projection.</p>
+        </details>
+
+        <div class="table-wrap panel research-table-panel phase-event-table">
+          <table>
+            <caption>Detected GOES-18 XRS-B event history (heuristic; not a NOAA event catalogue)</caption>
+            <thead><tr><th>Event ID</th><th>Start time (UTC)</th><th>Peak time (UTC)</th><th>Peak flux</th><th>Estimated class</th><th>Phase</th><th>Recovery start</th><th>Recovery duration</th><th>Completion</th></tr></thead>
+            <tbody data-flare-events-table><tr><td colspan="9" class="empty-row">Loading event history...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="research-section" aria-labelledby="false-prediction-title">
+      <div class="research-section-heading">
+        <div><p class="eyebrow">02 / HELD-OUT TEST EVALUATION</p><h2 id="false-prediction-title">False Prediction Analysis</h2></div>
+        <span class="panel-tag">SOURCE SUMMARY</span>
+      </div>
+      <p class="research-section-state" data-state="false_predictions">Loading false-prediction summary...</p>
+      <div data-content="false_predictions" hidden>
+        <div class="table-wrap panel research-table-panel">
+          <table>
+            <caption>False prediction summary by research model</caption>
+            <thead><tr>
+              <th>Model</th><th>Threshold</th><th>True positives</th><th>False positives</th>
+              <th>True negatives</th><th>False negatives</th><th>Precision</th><th>Recall</th><th>F1-score</th>
+            </tr></thead>
+            <tbody data-false-summary-table></tbody>
+          </table>
+        </div>
+        <div class="confusion-grid" data-confusion-matrices></div>
+      </div>
+      <details class="panel report-details">
+        <summary>Read the source analysis report</summary>
+        <p class="research-section-state" data-report-state>Loading report...</p>
+        <pre data-report-text hidden></pre>
+      </details>
+    </section>
+
+    <section class="research-section" aria-labelledby="false-alarm-title">
+      <div class="research-section-heading">
+        <div><p class="eyebrow">03 / COMPARATIVE EVALUATION</p><h2 id="false-alarm-title">False Alarm Reduction</h2></div>
+        <span class="panel-tag">BASELINE VS RECOVERY-AWARE</span>
+      </div>
+      <p class="research-section-state" data-state="false_alarm_comparison">Loading model comparison...</p>
+      <div data-content="false_alarm_comparison" hidden>
+        <div class="panel chart-panel research-chart-panel">
+          <div class="panel-heading"><div><p class="eyebrow">ROW-LEVEL TEST METRICS</p><h3>Precision, recall, F1 &amp; false-alarm rate</h3></div></div>
+          <div class="chart-container research-chart-container"><canvas data-alarm-chart aria-label="False alarm model metric comparison"></canvas></div>
+          <p class="research-chart-fallback" data-alarm-chart-fallback hidden></p>
+        </div>
+        <div class="table-wrap panel research-table-panel">
+          <table>
+            <caption>Baseline and recovery-aware test comparison</caption>
+            <thead><tr>
+              <th>Model</th><th>False positives</th><th>False negatives</th><th>False-alarm rate</th>
+              <th>Precision</th><th>Recall</th><th>F1-score</th><th>False-positive reduction vs baseline</th>
+            </tr></thead>
+            <tbody data-alarm-table></tbody>
+          </table>
+        </div>
+        <div class="notice research-tradeoff"><span aria-hidden="true">↔</span><p><strong>Trade-off:</strong> fewer false alarms can come with more missed events. Compare false-positive and false-negative counts alongside precision and recall; a lower false-positive count alone does not establish a better operational forecast.</p></div>
+      </div>
+    </section>
+
+    <section class="research-section" aria-labelledby="eventwise-title">
+      <div class="research-section-heading">
+        <div><p class="eyebrow">04 / CATALOGUE EVENT MATCHING</p><h2 id="eventwise-title">Event-wise Evaluation</h2></div>
+        <span class="panel-tag">SMALL EXPERIMENTAL SAMPLE</span>
+      </div>
+      <div class="notice research-caution"><span aria-hidden="true">!</span><p>The event-wise test sample is small. These results are experimental and require evaluation on additional independent periods.</p></div>
+      <p class="research-section-state" data-state="eventwise_comparison">Loading event-wise results...</p>
+      <div data-content="eventwise_comparison" hidden>
+        <div class="table-wrap panel research-table-panel">
+          <table>
+            <caption>Event-wise comparison rows from the experiment</caption>
+            <thead><tr>
+              <th>Model</th><th>Eligible M/X events</th><th>Matched events (matched episodes in source)</th><th>Event detection coverage</th>
+              <th>Median lead time</th><th>False-positive rows</th><th>False-negative rows</th>
+              <th>Alert episodes</th><th>Longest alert episode</th>
+            </tr></thead>
+            <tbody data-eventwise-table></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="research-section" aria-labelledby="satellite-title">
+      <div class="research-section-heading">
+        <div><p class="eyebrow">05 / PRECAUTIONARY SUPPORT</p><h2 id="satellite-title">Satellite Precautionary Support</h2></div>
+        <span class="panel-tag">SIMULATION — NOT LIVE TELEMETRY</span>
+      </div>
+      <p class="research-simulation-note">The rows below are scenario simulations from the research output. Probabilities and freshness values are not current satellite measurements or operational status.</p>
+      <p class="research-section-state" data-state="satellite_simulation">Loading advisory simulation...</p>
+      <div data-content="satellite_simulation" hidden>
+        <div class="table-wrap panel research-table-panel">
+          <table>
+            <caption>Simulated advisory scenarios and source explanations</caption>
+            <thead><tr>
+              <th>Scenario</th><th>Advisory category</th><th>Model probability</th>
+              <th>Data age (minutes)</th><th>Official-alert scenario</th><th>Advisory explanation</th>
+            </tr></thead>
+            <tbody data-simulation-table></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="research-section" aria-labelledby="noaa-title">
+      <div class="research-section-heading">
+        <div><p class="eyebrow">06 / OFFICIAL MESSAGE CONTEXT</p><h2 id="noaa-title">NOAA Space Weather Messages</h2></div>
+        <span class="panel-tag">VALIDITY REQUIRES OFFICIAL REVIEW</span>
+      </div>
+      <div class="notice research-caution"><span aria-hidden="true">!</span><p>Message classification is not confirmation that a message is currently valid or active. A geomagnetic storm watch is a forecast, not proof of a current storm. Electron-flux alerts are not solar-proton or radiation alerts.</p></div>
+      <p class="research-section-state" data-noaa-state>Loading NOAA message classifications...</p>
+      <div class="noaa-message-list" data-noaa-messages></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -168,6 +168,7 @@ print("The model was trained on October-November 2025 data.")
 print("It is not a validated operational solar-flare warning.")
 
 # Save GOES-18 model predictions separately from old baseline history
+# Save GOES-18 model predictions separately from old baseline history
 results_dir = project / "results"
 results_dir.mkdir(exist_ok=True)
 
@@ -184,24 +185,92 @@ record = pd.DataFrame([{
     "prediction": prediction
 }])
 
+# Normalize current observation timestamp to UTC
+target_time = pd.to_datetime(
+    aligned_time,
+    utc=True
+)
+
+target_time_key = target_time.strftime(
+    "%Y-%m-%dT%H:%M:%SZ"
+)
+
 if history_file.exists():
+
     history = pd.read_csv(history_file)
 
-    existing_times = pd.to_datetime(
+    # Parse all stored timestamps as UTC
+    history_times = pd.to_datetime(
         history["observation_time_utc"],
-        utc=True
+        utc=True,
+        errors="coerce"
     )
 
-    if aligned_time in existing_times.values:
-        print("\nThis GOES-18 observation is already recorded.")
-    else:
-        record.to_csv(
-            history_file,
-            mode="a",
-            header=False,
-            index=False
+    # Remove rows with invalid timestamps
+    valid_rows = history_times.notna()
+
+    history = history.loc[valid_rows].copy()
+    history_times = history_times.loc[valid_rows]
+
+    # Create a consistent UTC timestamp key
+    history["observation_time_utc"] = (
+        history_times.dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    )
+
+    # Remove duplicate observations, keeping the latest record
+    history = history.drop_duplicates(
+        subset=["observation_time_utc"],
+        keep="last"
+    )
+
+    # Sort history chronologically
+    history = history.sort_values(
+        "observation_time_utc"
+    )
+
+    # Normalize new record timestamp
+    record["observation_time_utc"] = target_time_key
+
+    # Check whether this observation already exists
+    if target_time_key in history["observation_time_utc"].values:
+
+        print(
+            "\nThis GOES-18 observation is already recorded."
         )
-        print("\nGOES-18 prediction saved:", history_file)
+
+    else:
+
+        # Append only a new observation
+        history = pd.concat(
+            [history, record],
+            ignore_index=True
+        )
+
+        print(
+            "\nNew GOES-18 observation added to history."
+        )
+
+    # Save cleaned and updated history
+    history.to_csv(
+        history_file,
+        index=False
+    )
+
+    print(
+        "\nGOES-18 prediction history updated:",
+        history_file
+    )
+
 else:
-    record.to_csv(history_file, index=False)
-    print("\nGOES-18 prediction history created:", history_file)
+
+    record["observation_time_utc"] = target_time_key
+
+    record.to_csv(
+        history_file,
+        index=False
+    )
+
+    print(
+        "\nGOES-18 prediction history created:",
+        history_file
+    )

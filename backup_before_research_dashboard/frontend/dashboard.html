@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | SOLARIS AI</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="/script.js" defer></script>
+</head>
+<body class="app-page">
+  <div class="starfield" aria-hidden="true"></div>
+  <header class="top-nav">
+    <a class="brand" href="/index.html"><span class="brand-mark"></span><span><strong>SOLARIS <b>AI</b></strong><small>SPACE WEATHER INTELLIGENCE</small></span></a>
+    <nav>
+      <a class="active" href="/dashboard.html">Dashboard</a>
+      <a href="/live-monitor.html">Live Monitor</a>
+      <a href="/prediction-history.html">Prediction History</a>
+      <a href="/about.html">About Solaris</a>
+      <a href="/research.html">Research &amp; Advisory</a>
+    </nav>
+    <div class="nav-status"><i></i> LIVE</div>
+  </header>
+
+  <main class="app-main">
+    <section class="page-heading">
+      <div><p class="eyebrow">MISSION OVERVIEW / GOES-18</p><h1>Solar Activity <em>Intelligence</em></h1><p>Experimental AI-powered solar flare forecasting using GOES-18 X-ray observations.</p></div>
+      <button class="refresh-button" type="button" data-refresh>↻ <span>Refresh Prediction</span></button>
+    </section>
+    <div class="notice"><span>⚠</span><p>Experimental research model. Predictions are not operational space-weather warnings.</p></div>
+    <p class="refresh-message" data-refresh-message></p>
+
+    <section class="metrics-grid">
+      <article class="metric-card"><p>M/X FLARE PROBABILITY</p><h2 data-probability>--</h2><span>Next 30-minute prediction</span></article>
+      <article class="metric-card"><p>CURRENT X-RAY FLUX</p><h2 data-flux>--</h2><span>GOES XRS-B • 0.1–0.8 nm</span></article>
+      <article class="metric-card"><p>PREDICTION STATUS</p><h2 data-status>--</h2><span data-threshold>Model threshold: --</span></article>
+      <article class="metric-card"><p>DATA SOURCE</p><h2>GOES-18</h2><span data-time>Waiting for data...</span></article>
+    </section>
+
+    <section class="data-grid">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><p class="eyebrow">SOLAR X-RAY ACTIVITY</p><h2>Flux Timeline</h2></div><span class="panel-tag">XRS-B / LOG SCALE</span></div>
+        <div class="chart-container"><canvas data-flux-chart></canvas></div>
+      </article>
+      <aside class="panel insight-panel" id="risk">
+        <p class="eyebrow">MODEL INSIGHT</p><h2>Flare Forecast</h2>
+        <div class="forecast-orb"><span data-status>AWAITING</span></div>
+        <p>The model estimates the probability of an M-class or X-class solar flare within the next 30 minutes.</p>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

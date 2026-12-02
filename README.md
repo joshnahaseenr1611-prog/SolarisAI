@@ -195,4 +195,66 @@ The prediction is saved to:
 Solaris AI is developed for educational and research purposes only. It is not an official solar flare warning system and must not be used for operational space-weather decisions.
 
 
+\## Research Dashboard
+
+The Flask dashboard includes a **Research & Satellite Advisory** page at
+`http://127.0.0.1:5000/research.html`. It reads experiment CSVs and the analysis
+report from `results/recovery_forecast_experiment` without changing the live
+prediction model, `/api/live`, or `/api/refresh`.
+
+The research API is read-only:
+
+- `GET /api/research` returns available experiment datasets and the report.
+- `GET /api/research/false_predictions`
+- `GET /api/research/false_alarm_comparison`
+- `GET /api/research/eventwise_comparison`
+- `GET /api/research/satellite_simulation`
+- `GET /api/research/noaa_classification`
+- `GET /api/research/satellite_advisory`
+
+Missing or invalid research files are reported as JSON availability errors.
+NOAA validity and advisory interpretations shown by Solaris AI require review
+against official sources; simulation values are not live satellite telemetry.
+
+\## Experimental Flare Phase and Recovery
+
+The Live Monitor and Research & Satellite Advisory pages also show heuristic
+GOES-18 XRS-B phase estimates and detected event history. These are separate
+from the Logistic Regression prediction and are not NOAA classifications or
+operational satellite instructions.
+
+The current analysis uses the median of the preceding 60-minute window as
+background (at least 45 observations, with no gap over 5 minutes). A candidate
+event requires 3 consecutive one-minute samples at or above 1.5 times
+background. Recovery is confirmed only after 10 consecutive one-minute samples
+at or below 1.5 times background; confirmation does not span data gaps. The
+background window, threshold multipliers, freshness limit, and persistence
+count are configurable in `flare_analysis.py`. Return-to-background time is
+projected only when the recent log-flux trend meets the documented stability
+criteria; otherwise no time is estimated. Events not observed through recovery
+are marked incomplete/right-censored.
+
+The endpoints are read-only:
+
+- `GET /api/flare-stage` returns the current experimental stage, data freshness,
+  and non-operational advisory context.
+- `GET /api/flare-recovery` returns recovery criteria, event history, and the
+  GOES-18 flux/stage chart series.
+
+Run focused tests with:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+To run the dashboard in PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python app.py
+```
+
+Open `http://127.0.0.1:5000/live-monitor.html` or
+`http://127.0.0.1:5000/research.html` after starting the application.
+
 

@@ -11,6 +11,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
   <script src="/script.js" defer></script>
+  <script src="/flare-dashboard.js" defer></script>
 </head>
 
 <body class="app-page">
@@ -31,6 +32,7 @@
       <a class="active" href="/live-monitor.html">Live Monitor</a>
       <a href="/prediction-history.html">Prediction History</a>
       <a href="/about.html">About Solaris</a>
+      <a href="/research.html">Research &amp; Advisory</a>
     </nav>
 
     <div class="nav-status">
@@ -110,6 +112,63 @@
         <canvas data-flux-chart></canvas>
       </div>
 
+    </section>
+
+    <section class="research-section flare-dashboard" data-flare-dashboard aria-labelledby="flare-phase-title">
+      <div class="research-section-heading">
+        <div>
+          <p class="eyebrow">EXPERIMENTAL XRS-B HEURISTICS</p>
+          <h2 id="flare-phase-title">Flare Phase &amp; Recovery</h2>
+        </div>
+        <span class="panel-tag">RESEARCH ONLY</span>
+      </div>
+      <div class="notice research-warning">
+        <span aria-hidden="true">!</span>
+        <p><strong>Experimental estimates, not NOAA classifications.</strong> Phase and recovery estimates use observed GOES-18 XRS-B flux and a configurable background criterion. This dashboard does not control or protect satellites; operational decisions require official sources and mission-specific procedures.</p>
+      </div>
+      <p class="research-section-state" data-flare-state aria-live="polite">Loading GOES-18 phase and recovery data...</p>
+      <div data-flare-content hidden>
+        <div class="metrics-grid phase-metrics">
+          <article class="metric-card"><p>ESTIMATED FLARE STAGE</p><h2 class="phase-value" data-phase-stage>--</h2><span data-phase-reason>--</span></article>
+          <article class="metric-card"><p>LIVE MODEL PROBABILITY</p><h2 data-phase-model-probability>--</h2><span data-phase-model-status>--</span></article>
+          <article class="metric-card"><p>GOES DATA FRESHNESS</p><h2 class="phase-value" data-phase-freshness>--</h2><span data-phase-observation-time>--</span></article>
+          <article class="metric-card"><p>PRECAUTIONARY ADVISORY</p><h2 class="phase-value" data-phase-advisory>--</h2><span data-phase-advisory-reason>--</span></article>
+        </div>
+
+        <div class="recovery-summary-grid">
+          <article class="panel recovery-summary-card"><p class="eyebrow">RECOVERY STATUS</p><h3 data-recovery-status>--</h3><span data-recovery-start>--</span></article>
+          <article class="panel recovery-summary-card"><p class="eyebrow" data-recovery-duration-label>RECOVERY DURATION SO FAR</p><h3 data-recovery-duration>--</h3><span>Observed elapsed time since the estimated recovery start; not total recovery time.</span></article>
+          <article class="panel recovery-summary-card"><p class="eyebrow">LATEST EVENT PEAK</p><h3 data-event-peak-flux>--</h3><span data-event-peak-time>--</span></article>
+          <article class="panel recovery-summary-card"><p class="eyebrow">RETURN-TO-BACKGROUND ESTIMATE</p><h3 class="recovery-estimate" data-recovery-projection>--</h3><span data-recovery-projection-reason>--</span></article>
+        </div>
+
+        <div class="flare-chart-grid">
+          <section class="panel chart-panel">
+            <div class="panel-heading"><div><p class="eyebrow">GOES-18 XRS-B • UTC</p><h3>Flux, Background &amp; Recovery Threshold</h3></div></div>
+            <div class="chart-container flare-chart-container"><canvas data-flare-flux-chart aria-label="GOES-18 XRS-B flux with estimated background and recovery threshold"></canvas></div>
+            <p class="research-chart-fallback" data-flare-chart-state hidden></p>
+          </section>
+          <section class="panel chart-panel">
+            <div class="panel-heading"><div><p class="eyebrow">HEURISTIC PHASE LABELS • UTC</p><h3>Observed Phase Timeline</h3></div></div>
+            <div class="chart-container flare-chart-container"><canvas data-stage-timeline-chart aria-label="Experimental flare phase estimates over time"></canvas></div>
+            <p class="research-chart-fallback" data-stage-chart-state hidden></p>
+          </section>
+        </div>
+
+        <details class="panel recovery-criteria" open>
+          <summary>Recovery criterion and limitations</summary>
+          <p data-recovery-criteria>--</p>
+          <p data-recovery-limitation>Recovery duration so far is not total recovery time. Incomplete events are right-censored; return time is shown only when the observed decay supports a conservative experimental projection.</p>
+        </details>
+
+        <div class="table-wrap panel research-table-panel phase-event-table">
+          <table>
+            <caption>Detected GOES-18 XRS-B event history (heuristic; not a NOAA event catalogue)</caption>
+            <thead><tr><th>Event ID</th><th>Start time (UTC)</th><th>Peak time (UTC)</th><th>Peak flux</th><th>Estimated class</th><th>Phase</th><th>Recovery start</th><th>Recovery duration</th><th>Completion</th></tr></thead>
+            <tbody data-flare-events-table><tr><td colspan="9" class="empty-row">Loading event history...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
   </main>
